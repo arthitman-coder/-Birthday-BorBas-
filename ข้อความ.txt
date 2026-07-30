@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday krub Bas ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- หน้าเปิด -->
+
+<section id="welcome">
+
+<h1>🎁</h1>
+
+<h2>Happy Birthday krub Bas ❤️</h2>
+
+<button id="giftBtn">
+Open Your Gift
+</button>
+
+</section>
+
+<!-- Countdown -->
+
+<section id="countdown" class="hide">
+
+<h1 id="countNumber">3</h1>
+
+</section>
+
+<!-- Main -->
+
+<section id="main" class="hide">
+
+<h1 id="typeTitle"></h1>
+
+<div class="photo">
+
+<img src="cake.png" id="photo">
+
+</div>
+
+<button id="blowBtn">
+
+💨 Blow the Candles
+
+</button>
+
+<div id="message"></div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Kanit',sans-serif;
+}
+
+body{
+    background:linear-gradient(180deg,#080b1d,#11153a,#1a1d4d);
+    color:#fff;
+    overflow-x:hidden;
+    text-align:center;
+    min-height:100vh;
+}
+
+section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:30px;
+}
+
+.hide{
+    display:none;
+}
+
+/* ดาว */
+
+#stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    background-image:
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(white 2px,transparent 2px);
+    background-size:120px 120px,180px 180px,250px 250px;
+    animation:twinkle 6s infinite alternate;
+}
+
+@keyframes twinkle{
+0%{opacity:.4;}
+100%{opacity:1;}
+}
+
+#welcome h1{
+    font-size:90px;
+}
+
+#welcome h2{
+    font-size:42px;
+    margin:20px 0;
+}
+
+button{
+    padding:18px 45px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:20px;
+    color:white;
+    background:#ff4081;
+    transition:.3s;
+    box-shadow:0 0 20px rgba(255,64,129,.5);
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#countNumber{
+    font-size:180px;
+    animation:pop .8s infinite;
+}
+
+@keyframes pop{
+0%{transform:scale(.4);}
+100%{transform:scale(1);}
+}
+
+.photo{
+    margin-top:30px;
+}
+
+#photo{
+    width:90%;
+    max-width:650px;
+    border-radius:25px;
+    opacity:0;
+    transform:scale(.8);
+    transition:2s;
+    box-shadow:0 0 45px rgba(255,255,255,.6);
+}
+
+#photo.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+#typeTitle{
+    font-size:45px;
+    margin-bottom:20px;
+    min-height:70px;
+}
+
+#message{
+    margin-top:35px;
+    max-width:850px;
+    line-height:2;
+    white-space:pre-line;
+    font-size:22px;
+    padding:25px;
+}
+
+#blowBtn{
+    margin-top:30px;
+}
+
+.heart{
+    position:fixed;
+    color:#ff5ca8;
+    font-size:28px;
+    animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp{
+
+0%{
+transform:translateY(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-110vh);
+opacity:0;
+}
+
+}
+
+@media(max-width:768px){
+
+#welcome h2{
+font-size:30px;
+}
+
+#countNumber{
+font-size:120px;
+}
+
+#typeTitle{
+font-size:30px;
+}
+
+#message{
+font-size:18px;
+}
+
+button{
+font-size:18px;
+}
+
+}
+
+const welcome = document.getElementById("welcome");
+const countdown = document.getElementById("countdown");
+const main = document.getElementById("main");
+
+const giftBtn = document.getElementById("giftBtn");
+const countNumber = document.getElementById("countNumber");
+
+const typeTitle = document.getElementById("typeTitle");
+const photo = document.getElementById("photo");
+const message = document.getElementById("message");
+const blowBtn = document.getElementById("blowBtn");
+
+const titleText = "Happy Birthday krub Bas❤️";
+
+const messageText = `Happy birthday na kub🎂
+
+นี่เป็นครั้งแรกเลยที่เราได้ Happy birthday เอง ตื่นเต้นอ่ะ
+นอกจากอวยพรเป็นครั้งเเรก เราอยากอวยพรเป็นคนแรกของปีนี้ด้วย55
+ไม่รู้จะทันป่าว วันนี้ไอต้าวคนเก่งเติบโตขึ้นอีกปีแล้วนะ
+เราขอให้เอง มีความสุขมากๆ สุขภาพแข็งแรง
+คิดหวังสิ่งใดก้ขอให้สมปรารถนาทุกประการ
+ขอให้มีแต่รอยยิ้ม ไม่ว่าจะเจออะไรที่ไม่สบายใจ
+เราขอให้เองผ่านไปให้ได้นะครับ
+เราจะอยู่ข้างๆ เองเสมอ
+อยู่ด้วยกันไปในทุกๆ การเติบโตเลยนะ
+หลังเองหนึ่งก้าว จะมีเรายืนอยู่เเน่นอน ❤️`;
+
+giftBtn.onclick = () => {
+
+    welcome.classList.add("hide");
+    countdown.classList.remove("hide");
+
+    let num = 3;
+
+    countNumber.innerHTML = num;
+
+    const timer = setInterval(() => {
+
+        num--;
+
+        if (num > 0) {
+
+            countNumber.innerHTML = num;
+
+        } else {
+
+            clearInterval(timer);
+
+            countdown.classList.add("hide");
+            main.classList.remove("hide");
+
+            startAnimation();
+
+        }
+
+    },1000);
+
+};
+
+function startAnimation(){
+
+    typeWriterTitle();
+
+    setTimeout(()=>{
+
+        photo.classList.add("show");
+
+        sparkle();
+
+    },2500);
+
+}
+
+function typeWriterTitle(){
+
+    let i=0;
+
+    const t=setInterval(()=>{
+
+        typeTitle.innerHTML+=titleText.charAt(i);
+
+        i++;
+
+        if(i>=titleText.length){
+
+            clearInterval(t);
+
+            setTimeout(typeWriterMessage,800);
+
+        }
+
+    },80);
+
+}
+
+function typeWriterMessage(){
+
+    let i=0;
+
+    const t=setInterval(()=>{
+
+        message.innerHTML+=messageText.charAt(i);
+
+        i++;
+
+        if(i>=messageText.length){
+
+            clearInterval(t);
+
+        }
+
+    },28);
+
+}
+
+blowBtn.onclick=()=>{
+
+    confetti({
+
+        particleCount:300,
+
+        spread:180,
+
+        origin:{y:0.6}
+
+    });
+
+    for(let i=0;i<40;i++){
+
+        setTimeout(createHeart,i*120);
+
+    }
+
+    alert("🎂 Make a wish... Happy Birthday Bas ❤️");
+
+}
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.className="heart";
+
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },5000);
+
+}
+
+function sparkle(){
+
+    setInterval(()=>{
+
+        confetti({
+
+            particleCount:4,
+
+            startVelocity:15,
+
+            spread:40,
+
+            origin:{
+                x:Math.random(),
+                y:Math.random()*0.5
+            }
+        });
+
+    },700);
+
+}
